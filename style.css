@@ -1,0 +1,888 @@
+/* ============================================================
+   F.I.G. WORLD — style.css
+   ============================================================ */
+
+
+/* -----------------------------------------------------------
+   reset & base
+   ----------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    -webkit-font-smoothing: none; /* keep pixels crisp */
+}
+
+
+/* -----------------------------------------------------------
+   shared screen shell
+   ----------------------------------------------------------- */
+.screen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(180deg, #f7c5d5 0%, #e8759a 100%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 3rem 1.5rem 4rem;
+}
+
+.checklist-screen,
+.sign-maker-screen {
+    overflow-y: auto;
+}
+
+
+/* -----------------------------------------------------------
+   shared screen content wrapper
+   ----------------------------------------------------------- */
+.screen-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    gap: 2rem;
+}
+
+
+/* -----------------------------------------------------------
+   shared title
+   ----------------------------------------------------------- */
+.screen-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.85rem, 2.2vw, 1.4rem);
+    line-height: 2.1;
+    color: #f7c5d5;
+    text-align: center;
+    text-shadow:
+        2px  2px 0 #b94f6e,
+        4px  4px 0 #a03358;
+    margin-top: 0.5rem;
+}
+
+
+/* -----------------------------------------------------------
+   shared pixel button
+   ----------------------------------------------------------- */
+.pixel-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.65rem, 1.3vw, 0.9rem);
+    color: #f7c5d5;
+    background: #d95f7e;
+    border: 3px solid #7a2340;
+    box-shadow:
+        inset -3px -3px 0 #7a2340,
+        inset  3px  3px 0 #f09ab5,
+        4px 4px 0 rgba(90, 20, 45, 0.35);
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    text-shadow: 2px 2px 0 #7a2340;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    white-space: nowrap;
+}
+
+.pixel-btn.sm {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.6rem;
+}
+
+.pixel-btn:hover,
+.pixel-btn:focus-visible {
+    background: #e8759a;
+    transform: translate(-2px, -2px);
+    box-shadow:
+        inset -3px -3px 0 #7a2340,
+        inset  3px  3px 0 #ffc5d5,
+        6px 6px 0 rgba(90, 20, 45, 0.35);
+    outline: none;
+}
+
+.pixel-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow:
+        inset -3px -3px 0 #f09ab5,
+        inset  3px  3px 0 #7a2340,
+        2px 2px 0 rgba(90, 20, 45, 0.35);
+}
+
+
+/* -----------------------------------------------------------
+   screen nav bar  (back + home buttons, top of every screen)
+   ----------------------------------------------------------- */
+.screen-nav {
+    display: flex;
+    gap: 0.75rem;
+    align-self: flex-start;
+    width: 100%;
+}
+
+.nav-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.6rem;
+    color: #ffcbdc;
+    background: transparent;
+    border: 2px solid rgba(255, 151, 184, 0.804);
+    padding: 0.55rem 1rem;
+    cursor: pointer;
+    text-shadow: 1px 1px 0 #b94f6e;
+    transition: background 0.1s, border-color 0.1s;
+    white-space: nowrap;
+}
+
+.nav-btn:hover,
+.nav-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #f7c5d5;
+    outline: none;
+}
+
+.nav-btn:active {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* -----------------------------------------------------------
+   cherry decorations — shared across all screens
+   ----------------------------------------------------------- */
+.cherry {
+    position: fixed;
+    width: clamp(55px, 6.5vw, 100px);
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(3px 5px 4px rgba(100, 20, 40, 0.30));
+    animation: cherryFloat 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+/* positions */
+.cherry-1 { top:  8%; left:  6%;  animation-delay: 0s;    animation-duration: 3.2s; }
+.cherry-2 { top:  6%; left: 55%;  animation-delay: 0.5s;  animation-duration: 3.6s; }
+.cherry-3 { top: 20%; left: 83%;  animation-delay: 1.0s;  animation-duration: 3.0s; }
+.cherry-4 { top: 25%; left: 30%;  animation-delay: 1.4s;  animation-duration: 3.8s; }
+.cherry-5 { top: 66%; left:  7%;  animation-delay: 0.8s;  animation-duration: 3.4s; }
+.cherry-6 { top: 62%; left: 55%;  animation-delay: 1.8s;  animation-duration: 2.9s; }
+.cherry-7 { top: 77%; left: 31%;  animation-delay: 0.3s;  animation-duration: 3.5s; }
+.cherry-8 { top: 72%; left: 83%;  animation-delay: 1.2s;  animation-duration: 3.1s; }
+
+@keyframes cherryFloat {
+    0%, 100% { transform: translateY(0px)   rotate(-2deg); }
+    50%       { transform: translateY(-14px) rotate( 2deg); }
+}
+
+/* on the welcome screen the cherries use absolute positioning
+   so they stay inside the 100vh container instead of the page */
+.welcome-screen .cherry {
+    position: absolute;
+}
+
+
+/* -----------------------------------------------------------
+   welcome screen
+   ----------------------------------------------------------- */
+.welcome-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, #f7c5d5 0%, #e8759a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.welcome-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(1.1rem, 3vw, 2rem);
+    line-height: 2;
+    color: #f7c5d5;
+    letter-spacing: 0.05rem;
+    text-shadow:
+        2px  2px 0 #b94f6e,
+        4px  4px 0 #a03358,
+        -1px -1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* welcome screen enter button inherits .pixel-btn + these overrides */
+.welcome-screen .pixel-btn {
+    font-size: clamp(0.75rem, 1.5vw, 1rem);
+    padding: 1.1rem 3rem;
+    image-rendering: pixelated;
+}
+
+
+/* -----------------------------------------------------------
+   concert select screen
+   ----------------------------------------------------------- */
+.concert-select-screen {
+    padding-top: 4rem;
+}
+
+.concert-select-content {
+    gap: 2.5rem;
+}
+
+.concert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 600px;
+}
+
+.concert-btn {
+    font-family: 'Press Start 2P', monospace;
+    background: #d95f7e;
+    border: 3px solid #7a2340;
+    box-shadow:
+        inset -3px -3px 0 #7a2340,
+        inset  3px  3px 0 #f09ab5,
+        4px 4px 0 rgba(90, 20, 45, 0.30);
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    width: 100%;
+}
+
+.concert-btn:hover,
+.concert-btn:focus-visible {
+    background: #e8759a;
+    transform: translate(-2px, -2px);
+    box-shadow:
+        inset -3px -3px 0 #7a2340,
+        inset  3px  3px 0 #ffc5d5,
+        6px 6px 0 rgba(90, 20, 45, 0.30);
+    outline: none;
+}
+
+.concert-btn:active {
+    transform: translate(2px, 2px);
+}
+
+.concert-date {
+    font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+    color: #fff0f5;
+    text-shadow: 1px 1px 0 #7a2340;
+    white-space: nowrap;
+    min-width: 3.5rem;
+}
+
+.concert-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.concert-venue {
+    font-size: clamp(0.55rem, 1.1vw, 0.7rem);
+    color: #fff0f5;
+    text-shadow: 1px 1px 0 #7a2340;
+}
+
+.concert-city {
+    font-size: clamp(0.45rem, 0.9vw, 0.58rem);
+    color: #f7c5d5;
+    text-shadow: 1px 1px 0 #7a2340;
+}
+
+
+/* -----------------------------------------------------------
+   main menu screen
+   ----------------------------------------------------------- */
+.main-menu-screen {
+    padding-top: 3.5rem;
+}
+
+.countdown-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.countdown-label {
+    font-size: clamp(0.7rem, 1.5vw, 1rem);
+    color: #f7c5d5;
+    text-shadow: 2px 2px 0 #b94f6e, 4px 4px 0 #a03358;
+}
+
+.countdown-timer {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.4rem;
+}
+
+.countdown-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.count-num {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: #fff0f5;
+    text-shadow: 2px 2px 0 #7a2340, 4px 4px 0 rgba(90, 20, 45, 0.4);
+    min-width: 2ch;
+    text-align: center;
+}
+
+.count-unit {
+    font-size: clamp(0.38rem, 0.8vw, 0.5rem);
+    color: #f7c5d5;
+    text-shadow: 1px 1px 0 #b94f6e;
+    letter-spacing: 0.05em;
+}
+
+.countdown-sep {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: #f09ab5;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 0 #7a2340;
+}
+
+.menu-tiles {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.menu-tile {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.55rem, 1.1vw, 0.75rem);
+    color: #f7c5d5;
+    background: #d95f7e;
+    border: 3px solid #7a2340;
+    box-shadow:
+        inset -3px -3px 0 #7a2340,
+        inset  3px  3px 0 #f09ab5,
+        5px 5px 0 rgba(90, 20, 45, 0.30);
+    width: clamp(160px, 28vw, 260px);
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 2.2;
+    text-shadow: 2px 2px 0 #7a2340;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.menu-tile:hover,
+.menu-tile:focus-visible {
+    background: #e8759a;
+    transform: translate(-2px, -2px);
+    box-shadow:
+        inset -3px -3px 0 #7a2340,
+        inset  3px  3px 0 #ffc5d5,
+        7px 7px 0 rgba(90, 20, 45, 0.30);
+    outline: none;
+}
+
+.ticket-btn {
+    margin-top: 0.5rem;
+}
+
+
+/* -----------------------------------------------------------
+   checklist screen
+   ----------------------------------------------------------- */
+.checklist-content {
+    gap: 1.5rem;
+}
+
+.checklist {
+    list-style: none;
+    width: 100%;
+    max-width: 580px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.18);
+    border: 2px solid #d96080;
+    padding: 0.9rem 1.2rem;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.checklist-item:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.checklist-item.done {
+    background: rgba(217, 95, 126, 0.35);
+}
+
+.checklist-item.done .checklist-text {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.checklist-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 3px solid #7a2340;
+    background: #f7c5d5;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    color: #7a2340;
+}
+
+.checklist-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.45rem, 1vw, 0.62rem);
+    color: #fff0f5;
+    text-shadow: 1px 1px 0 #7a2340;
+    line-height: 1.7;
+}
+
+.checklist-footer {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.checklist-progress {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.6rem;
+    color: #fff0f5;
+    text-shadow: 1px 1px 0 #b94f6e;
+}
+
+
+/* -----------------------------------------------------------
+   sign maker screen
+   ----------------------------------------------------------- */
+.sign-maker-content {
+    gap: 1.5rem;
+}
+
+.sign-preview-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.sign-preview {
+    width: clamp(280px, 70vw, 520px);
+    min-height: 130px;
+    border: 5px solid #7a2340;
+    box-shadow:
+        inset -4px -4px 0 #7a2340,
+        inset  4px  4px 0 #f09ab5,
+        6px 6px 0 rgba(90, 20, 45, 0.35);
+    background: #f7c5d5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+    text-align: center;
+}
+
+.sign-preview span {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.7rem, 2vw, 1.1rem);
+    color: #7a2340;
+    word-break: break-word;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.sign-controls {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    align-items: flex-start;
+}
+
+.sign-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.55rem;
+    color: #fff0f5;
+    text-shadow: 1px 1px 0 #b94f6e;
+    letter-spacing: 0.07em;
+}
+
+.sign-input {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.65rem;
+    color: #7a2340;
+    background: #fce8ee;
+    border: 3px solid #7a2340;
+    padding: 0.7rem 0.9rem;
+    width: 100%;
+    outline: none;
+    box-shadow: inset 2px 2px 0 #d96080;
+}
+
+.sign-input:focus {
+    background: #fff5f8;
+}
+
+.color-swatches,
+.border-swatches {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.swatch {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #7a2340;
+    cursor: pointer;
+    transition: transform 0.08s;
+}
+
+.swatch:hover,
+.swatch.active {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 2px #fff0f5;
+}
+
+
+/* -----------------------------------------------------------
+   ticket screen
+   ----------------------------------------------------------- */
+.ticket-screen {
+    padding-top: 3rem;
+    overflow-y: auto;
+}
+
+.ticket-content {
+    gap: 1.8rem;
+}
+
+/* the card itself */
+.ticket-card {
+    width: clamp(290px, 72vw, 460px);
+    background: #fce8ee;
+    border: 4px solid #7a2340;
+    box-shadow:
+        inset -4px -4px 0 #d96080,
+        inset  4px  4px 0 #fff5f8,
+        8px 8px 0 rgba(90, 20, 45, 0.30),
+        0 0 0 6px rgba(247, 197, 213, 0.45);   /* soft outer glow ring */
+    display: flex;
+    flex-direction: column;
+    animation: ticketGlow 3s ease-in-out infinite;
+}
+
+@keyframes ticketGlow {
+    0%, 100% { box-shadow: inset -4px -4px 0 #d96080, inset 4px 4px 0 #fff5f8, 8px 8px 0 rgba(90,20,45,0.30), 0 0 0 6px rgba(247,197,213,0.45); }
+    50%       { box-shadow: inset -4px -4px 0 #d96080, inset 4px 4px 0 #fff5f8, 8px 8px 0 rgba(90,20,45,0.30), 0 0 0 9px rgba(247,197,213,0.70); }
+}
+
+/* ✦ star row above the header */
+.ticket-stars {
+    background: #c24a6a;
+    border-bottom: 2px solid #7a2340;
+    padding: 0.35rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ticket-stars span {
+    font-size: 0.55rem;
+    color: #ffc5d8;
+    text-shadow: 1px 1px 0 #7a2340;
+    animation: starPulse 2s ease-in-out infinite;
+}
+
+.ticket-stars span:nth-child(2n) { animation-delay: 0.3s; }
+.ticket-stars span:nth-child(3n) { animation-delay: 0.6s; }
+
+@keyframes starPulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
+}
+
+/* header block */
+.ticket-header {
+    background: #d95f7e;
+    padding: 1.1rem 1.5rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    border-bottom: 3px solid #7a2340;
+}
+
+/* row of tiny cherries at the top of the header */
+.ticket-cherries-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.3rem;
+}
+
+.ticket-cherry-deco {
+    width: 22px;
+    image-rendering: pixelated;
+    animation: cherryFloat 3s ease-in-out infinite;
+}
+
+.ticket-cherry-deco:nth-child(2) { animation-delay: 0.4s; }
+.ticket-cherry-deco:nth-child(3) { animation-delay: 0.8s; }
+
+.ticket-artist {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.8rem, 2vw, 1.15rem);
+    color: #fff0f5;
+    text-shadow: 2px 2px 0 #7a2340, 3px 3px 0 rgba(90,20,45,0.4);
+    letter-spacing: 0.04em;
+}
+
+.ticket-tour {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.42rem, 1vw, 0.58rem);
+    color: #ffd6e8;
+    text-shadow: 1px 1px 0 #7a2340;
+    letter-spacing: 0.06em;
+}
+
+.ticket-subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.35rem, 0.8vw, 0.46rem);
+    color: rgba(255, 240, 245, 0.7);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* tear-off divider */
+.ticket-divider {
+    display: flex;
+    align-items: center;
+    height: 20px;
+    background: transparent;
+    position: relative;
+}
+
+.ticket-hole {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #f0a0bf 0%, #e8759a 100%); /* matches page bg */
+    border: 3px solid #7a2340;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+    margin: 0 -3px;
+}
+
+.ticket-dash-line {
+    flex: 1;
+    border-top: 3px dashed #e07090;
+    margin: 0 0.4rem;
+}
+
+/* body */
+.ticket-body {
+    padding: 1.3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    background: #fce8ee;
+}
+
+.ticket-row {
+    display: flex;
+    gap: 0.8rem;
+    align-items: baseline;
+}
+
+.ticket-field-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.38rem, 0.85vw, 0.52rem);
+    color: #b94f6e;
+    min-width: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.ticket-field-value {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.48rem, 1.05vw, 0.65rem);
+    color: #7a2340;
+    line-height: 1.7;
+}
+
+.ticket-heart-section {
+    color: #c24a6a;
+    animation: heartBeat 1.6s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.08); }
+}
+
+/* stub at the bottom */
+.ticket-stub {
+    background: #c24a6a;
+    border-top: 3px solid #7a2340;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.ticket-stub-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.ticket-stub-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.32rem, 0.7vw, 0.42rem);
+    color: #ffc5d8;
+    letter-spacing: 0.1em;
+    text-shadow: 1px 1px 0 #7a2340;
+}
+
+.ticket-stub-number {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.28rem, 0.6vw, 0.38rem);
+    color: rgba(255, 197, 216, 0.7);
+    letter-spacing: 0.06em;
+}
+
+/* pixel barcode */
+.ticket-barcode {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 24px;
+}
+
+.ticket-barcode span {
+    background: #ffc5d8;
+    width: 3px;
+    border-radius: 0;
+}
+
+.ticket-barcode span:nth-child(1)  { height: 100%; }
+.ticket-barcode span:nth-child(2)  { height: 60%;  }
+.ticket-barcode span:nth-child(3)  { height: 80%;  }
+.ticket-barcode span:nth-child(4)  { height: 45%;  }
+.ticket-barcode span:nth-child(5)  { height: 100%; }
+.ticket-barcode span:nth-child(6)  { height: 70%;  }
+.ticket-barcode span:nth-child(7)  { height: 55%;  }
+.ticket-barcode span:nth-child(8)  { height: 90%;  }
+.ticket-barcode span:nth-child(9)  { height: 40%;  }
+.ticket-barcode span:nth-child(10) { height: 75%;  }
+.ticket-barcode span:nth-child(11) { height: 100%; }
+.ticket-barcode span:nth-child(12) { height: 60%;  }
+
+/* circular "admit one" stamp */
+.ticket-stamp {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 3px dashed #ffc5d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    animation: stampSpin 12s linear infinite;
+}
+
+@keyframes stampSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.ticket-stamp-inner {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.32rem;
+    color: #ffc5d8;
+    text-align: center;
+    line-height: 1.8;
+    text-shadow: 1px 1px 0 #7a2340;
+    /* counter-rotate text so it stays readable */
+    animation: stampSpinReverse 12s linear infinite;
+}
+
+@keyframes stampSpinReverse {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(-360deg); }
+}
+
+
+/* -----------------------------------------------------------
+   reduced motion
+   ----------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .cherry     { animation: none; }
+    .pixel-btn,
+    .concert-btn,
+    .menu-tile  { transition: none; }
+}
+
+
+/* -----------------------------------------------------------
+   responsive
+   ----------------------------------------------------------- */
+@media (max-width: 768px) {
+    .cherry { width: clamp(44px, 8vw, 75px); }
+}
+
+@media (max-width: 600px) {
+    .menu-tiles { gap: 1rem; }
+    .menu-tile  { width: clamp(140px, 42vw, 200px); }
+    .cherry-3, .cherry-4 { display: none; }
+    .countdown-timer { gap: 0.25rem; }
+    .concert-btn { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+@media (max-width: 480px) {
+    .welcome-title { font-size: 0.95rem; line-height: 2.2; }
+    .cherry-3, .cherry-8 { display: none; }
+}

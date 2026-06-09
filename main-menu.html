@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F.I.G. World — Main Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="screen main-menu-screen">
+
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-1" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-2" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-3" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-4" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-5" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-6" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-7" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-8" aria-hidden="true">
+
+        <div class="screen-content main-menu-content">
+
+            <!-- nav bar -->
+            <nav class="screen-nav" aria-label="Page navigation">
+                <button class="nav-btn" id="navBack" type="button">← back</button>
+                <button class="nav-btn" id="navHome" type="button">⌂ home</button>
+            </nav>
+
+            <header class="countdown-header">
+                <p class="countdown-label">Are you ready for the tour?!</p>
+                <div class="countdown-timer" id="countdownTimer">
+                    <span class="countdown-block">
+                        <span class="count-num" id="countDays">--</span>
+                        <span class="count-unit">days</span>
+                    </span>
+                    <span class="countdown-sep">:</span>
+                    <span class="countdown-block">
+                        <span class="count-num" id="countHours">--</span>
+                        <span class="count-unit">hrs</span>
+                    </span>
+                    <span class="countdown-sep">:</span>
+                    <span class="countdown-block">
+                        <span class="count-num" id="countMins">--</span>
+                        <span class="count-unit">min</span>
+                    </span>
+                    <span class="countdown-sep">:</span>
+                    <span class="countdown-block">
+                        <span class="count-num" id="countSecs">--</span>
+                        <span class="count-unit">sec</span>
+                    </span>
+                </div>
+            </header>
+
+            <div class="menu-tiles">
+                <button class="menu-tile" id="toChecklist" type="button">
+                    <span>concert<br>prep<br>checklist</span>
+                </button>
+                <button class="menu-tile" id="toSignMaker" type="button">
+                    <span>design your<br>concert<br>sign!</span>
+                </button>
+            </div>
+
+            <button class="pixel-btn ticket-btn" id="toTicket" type="button">view my ticket</button>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

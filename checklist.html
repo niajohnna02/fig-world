@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F.I.G. World — Concert Prep Checklist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="screen checklist-screen">
+
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-1" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-2" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-3" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-4" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-5" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-6" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-7" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-8" aria-hidden="true">
+
+        <div class="screen-content checklist-content">
+
+            <!-- nav bar -->
+            <nav class="screen-nav" aria-label="Page navigation">
+                <button class="nav-btn" id="navBack" type="button">← back</button>
+                <button class="nav-btn" id="navHome" type="button">⌂ home</button>
+            </nav>
+
+            <h1 class="screen-title">Concert Prep<br>Checklist</h1>
+            <ul class="checklist" id="checklistItems"></ul>
+            <div class="checklist-footer">
+                <span class="checklist-progress" id="checklistProgress">0 / 0 done</span>
+                <button class="pixel-btn sm" id="resetChecklist" type="button">reset</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

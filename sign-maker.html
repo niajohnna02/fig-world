@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F.I.G. World — Design Your Concert Sign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="screen sign-maker-screen">
+
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-1" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-2" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-3" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-4" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-5" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-6" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-7" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-8" aria-hidden="true">
+
+        <div class="screen-content sign-maker-content">
+
+            <!-- nav bar -->
+            <nav class="screen-nav" aria-label="Page navigation">
+                <button class="nav-btn" id="navBack" type="button">← back</button>
+                <button class="nav-btn" id="navHome" type="button">⌂ home</button>
+            </nav>
+
+            <h1 class="screen-title">Design Your<br>Concert Sign!</h1>
+
+            <div class="sign-preview-wrap">
+                <div class="sign-preview" id="signPreview">
+                    <span id="signText">YOUR MESSAGE</span>
+                </div>
+            </div>
+
+            <div class="sign-controls">
+                <label class="sign-label" for="signInput">message</label>
+                <input class="sign-input" id="signInput" type="text"
+                    maxlength="40" placeholder="type your message…" autocomplete="off">
+
+                <label class="sign-label">color</label>
+                <div class="color-swatches" id="colorSwatches"></div>
+
+                <label class="sign-label">border</label>
+                <div class="border-swatches" id="borderSwatches"></div>
+
+                <button class="pixel-btn" id="downloadSign" type="button">save sign ↓</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

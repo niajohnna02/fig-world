@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F.I.G. World — Select Your Concert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="screen concert-select-screen">
+
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-1" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-2" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-3" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-4" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-5" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-6" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-7" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-8" aria-hidden="true">
+
+        <div class="screen-content concert-select-content">
+
+            <nav class="screen-nav" aria-label="Page navigation">
+                <button class="nav-btn" id="navBack" type="button">← back</button>
+                <button class="nav-btn" id="navHome" type="button">⌂ home</button>
+            </nav>
+
+            <h1 class="screen-title">Select the Naomi Scott<br>concert you will be attending</h1>
+
+            <nav class="concert-list" aria-label="Concert dates">
+
+                <button class="concert-btn" type="button"
+                    data-date="June 10, 2026" data-time="8:00 PM"
+                    data-venue="Roxy Theatre" data-city="West Hollywood, CA">
+                    <span class="concert-date">Jun 10</span>
+                    <span class="concert-info">
+                        <span class="concert-venue">Roxy Theatre</span>
+                        <span class="concert-city">West Hollywood, CA · 8:00 PM</span>
+                    </span>
+                </button>
+
+                <button class="concert-btn" type="button"
+                    data-date="June 11, 2026" data-time="8:00 PM"
+                    data-venue="Bimbo's 365 Club" data-city="San Francisco, CA">
+                    <span class="concert-date">Jun 11</span>
+                    <span class="concert-info">
+                        <span class="concert-venue">Bimbo's 365 Club</span>
+                        <span class="concert-city">San Francisco, CA · 8:00 PM</span>
+                    </span>
+                </button>
+
+                <button class="concert-btn" type="button"
+                    data-date="June 14, 2026" data-time="8:00 PM"
+                    data-venue="Lincoln Hall" data-city="Chicago, IL">
+                    <span class="concert-date">Jun 14</span>
+                    <span class="concert-info">
+                        <span class="concert-venue">Lincoln Hall</span>
+                        <span class="concert-city">Chicago, IL · 8:00 PM</span>
+                    </span>
+                </button>
+
+                <button class="concert-btn" type="button"
+                    data-date="June 17, 2026" data-time="7:00 PM"
+                    data-venue="Bowery Ballroom" data-city="New York, NY">
+                    <span class="concert-date">Jun 17</span>
+                    <span class="concert-info">
+                        <span class="concert-venue">Bowery Ballroom</span>
+                        <span class="concert-city">New York, NY · 7:00 PM</span>
+                    </span>
+                </button>
+
+                <button class="concert-btn" type="button"
+                    data-date="June 18, 2026" data-time="8:00 PM"
+                    data-venue="Brighton Music Hall" data-city="Boston, MA">
+                    <span class="concert-date">Jun 18</span>
+                    <span class="concert-info">
+                        <span class="concert-venue">Brighton Music Hall</span>
+                        <span class="concert-city">Boston, MA · 8:00 PM</span>
+                    </span>
+                </button>
+
+                <button class="concert-btn" type="button"
+                    data-date="June 20, 2026" data-time="8:00 PM"
+                    data-venue="The Atlantis" data-city="Washington, DC">
+                    <span class="concert-date">Jun 20</span>
+                    <span class="concert-info">
+                        <span class="concert-venue">The Atlantis</span>
+                        <span class="concert-city">Washington, DC · 8:00 PM</span>
+                    </span>
+                </button>
+
+            </nav>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

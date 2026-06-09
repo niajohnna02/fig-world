@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F.I.G. World — Your Ticket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="screen ticket-screen">
+
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-1" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-2" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-3" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-4" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-5" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-6" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-7" aria-hidden="true">
+        <img src="assets/pixel-cherry.png" alt="" class="cherry cherry-8" aria-hidden="true">
+
+        <div class="screen-content ticket-content">
+
+            <nav class="screen-nav" aria-label="Page navigation">
+                <button class="nav-btn" id="navBack" type="button">← back</button>
+                <button class="nav-btn" id="navHome" type="button">⌂ home</button>
+            </nav>
+
+            <h1 class="screen-title">You're all checked in!<br>Here's your ticket!</h1>
+
+            <!-- ticket card -->
+            <div class="ticket-card" id="ticketCard">
+
+                <div class="ticket-stars" aria-hidden="true">
+                    <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+                </div>
+
+                <div class="ticket-header">
+                    <div class="ticket-cherries-row" aria-hidden="true">
+                        <img src="assets/pixel-cherry.png" alt="" class="ticket-cherry-deco">
+                        <img src="assets/pixel-cherry.png" alt="" class="ticket-cherry-deco">
+                        <img src="assets/pixel-cherry.png" alt="" class="ticket-cherry-deco">
+                    </div>
+                    <span class="ticket-artist">Naomi Scott</span>
+                    <span class="ticket-tour">✦ F.I.G. World Tour ✦</span>
+                    <span class="ticket-subtitle">fall into grace</span>
+                </div>
+
+                <div class="ticket-divider" aria-hidden="true">
+                    <span class="ticket-hole"></span>
+                    <span class="ticket-dash-line"></span>
+                    <span class="ticket-hole"></span>
+                </div>
+
+                <div class="ticket-body">
+                    <div class="ticket-row">
+                        <span class="ticket-field-label">date</span>
+                        <span class="ticket-field-value" id="ticketDate">—</span>
+                    </div>
+                    <div class="ticket-row">
+                        <span class="ticket-field-label">time</span>
+                        <span class="ticket-field-value" id="ticketTime">—</span>
+                    </div>
+                    <div class="ticket-row">
+                        <span class="ticket-field-label">venue</span>
+                        <span class="ticket-field-value" id="ticketVenue">—</span>
+                    </div>
+                    <div class="ticket-row">
+                        <span class="ticket-field-label">city</span>
+                        <span class="ticket-field-value" id="ticketCity">—</span>
+                    </div>
+                    <div class="ticket-row">
+                        <span class="ticket-field-label">admit</span>
+                        <span class="ticket-field-value">one (1) fan ♡</span>
+                    </div>
+                    <div class="ticket-row">
+                        <span class="ticket-field-label">section</span>
+                        <span class="ticket-field-value ticket-heart-section">♡ F.I.G. ♡</span>
+                    </div>
+                </div>
+
+                <div class="ticket-divider" aria-hidden="true">
+                    <span class="ticket-hole"></span>
+                    <span class="ticket-dash-line"></span>
+                    <span class="ticket-hole"></span>
+                </div>
+
+                <div class="ticket-stub">
+                    <div class="ticket-stub-left">
+                        <span class="ticket-stub-label">F.I.G. WORLD</span>
+                        <span class="ticket-stub-number" id="ticketNumber">#000000</span>
+                        <div class="ticket-barcode" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="ticket-stamp" aria-hidden="true">
+                        <span class="ticket-stamp-inner">✦<br>admit<br>one<br>✦</span>
+                    </div>
+                </div>
+
+            </div>
+            <!-- end ticket card -->
+
+            <!-- download button sits outside the card so it isn't captured -->
+            <button class="pixel-btn" id="downloadTicket" type="button">save ticket ↓</button>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
